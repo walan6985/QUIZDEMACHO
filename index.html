@@ -124,7 +124,7 @@ function respostaContinuar(sim){
  ?`<p class="pontos">😅 Infelizmente deu nosso horário de almoço.<br>Depois a gente volta!</p>
    <button class="btn" onclick="mostrar()">Voltar do almoço 🍽️</button>`
  :`<p class="pontos" style="font-size:24px"><b>Então vai se f#@$#r</b> 🖕😂</p>
-   <button class="btn" onclick="comecar()">Jogar de novo</button>`}
+   <button class="btn" onclick="comecar()">🔁 Iniciar novo teste</button>`}
 function fim(){let emoji,nivel,frase;
  if(pontos<=8){emoji='🧸';nivel='Macho Nutella';frase='Calma, irmão. Todo macho raiz já foi nutella um dia.'}
  else if(pontos<=16){emoji='🔨';nivel='Macho em Construção';frase='Tá no caminho. Mais uns churrascos e tu chega lá.'}
@@ -134,7 +134,7 @@ function fim(){let emoji,nivel,frase;
  <div class="card"><div class="emoji">${emoji}</div>
  <div class="nivel">${nivel}</div>
  <p class="pontos">Tu fez <b>${pontos} de 30 pontos</b><br>${frase}</p>
- <button class="btn" onclick="comecar()">Jogar de novo</button></div>`}
+ <button class="btn" onclick="comecar()">🔁 Iniciar novo teste</button></div>`}
 comecar();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
