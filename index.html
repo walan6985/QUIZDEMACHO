@@ -116,7 +116,15 @@ function finalBrinde(){$('leite').textContent='🥛💦';somOhhh();
  setTimeout(()=>{somPum();
   $('posBrinde').innerHTML=`<img src="foto.jpg" style="width:100%;border-radius:16px;margin-top:10px">
   <p class="pontos">💨</p>
-  <button class="btn" onclick="mostrar()">Deseja continuar?</button>`},1400)}
+  <p class="pontos"><b>Deseja continuar?</b></p>
+  <button class="btn" onclick="respostaContinuar(true)">Sim</button>
+  <button class="btn" style="background:#262633;color:#f5f5f7" onclick="respostaContinuar(false)">Não</button>`},1400)}
+function respostaContinuar(sim){
+ $('posBrinde').innerHTML=sim
+ ?`<p class="pontos">😅 Infelizmente deu nosso horário de almoço.<br>Depois a gente volta!</p>
+   <button class="btn" onclick="mostrar()">Voltar do almoço 🍽️</button>`
+ :`<p class="pontos" style="font-size:24px"><b>Então vai se f#@$#r</b> 🖕😂</p>
+   <button class="btn" onclick="comecar()">Jogar de novo</button>`}
 function fim(){let emoji,nivel,frase;
  if(pontos<=8){emoji='🧸';nivel='Macho Nutella';frase='Calma, irmão. Todo macho raiz já foi nutella um dia.'}
  else if(pontos<=16){emoji='🔨';nivel='Macho em Construção';frase='Tá no caminho. Mais uns churrascos e tu chega lá.'}
