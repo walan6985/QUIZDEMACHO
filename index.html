@@ -32,28 +32,18 @@ main{max-width:560px;margin:0 auto;padding:22px 16px 40px}
 <main id="raiz"></main>
 <script>
 const BANCO=[
-['Qual é o ponto ideal da picanha no churrasco de macho raiz?',['Bem passada, igual sola','Ao ponto pra mal','Crua, mugindo','Tanto faz, é carne'],1],
-['O pneu furou na estrada. Primeira atitude?',['Chamar o guincho chorando','Trocar pelo estepe','Esperar alguém passar','Postar nos stories'],1],
-['Quantos jogadores um time de futebol tem em campo?',['10','11','12','9'],1],
-['A churrasqueira acende melhor com o quê?',['Álcool e fé','Carvão e acendedor','Gasolina','Jornal molhado'],1],
-['O que significa "torque" num carro?',['Barulho do escapamento','Força de giro do motor','Cor do carro','Tamanho do pneu'],1],
-['Qual ferramenta aperta parafuso de fenda em cruz?',['Chave de boca','Chave Phillips','Alicate','Martelo'],1],
-['No truco, qual é a carta mais forte (manilha velha)?',['Ás de espadas','4 de paus (zap)','7 de copas','Rei de ouros'],1],
-['Quanto tempo a carne deve descansar depois de sair da grelha?',['Nada, corta na hora','Uns 5 a 10 minutos','1 hora','Até esfriar'],1],
-['Qual é a capital do churrasco no Brasil?',['São Paulo','Rio de Janeiro','Porto Alegre','Belo Horizonte'],2],
-['O óleo do motor se troca mais ou menos a cada...?',['500 km','5.000 a 10.000 km','50.000 km','Nunca'],1],
-['Qual peixe é o rei da pescaria no rio brasileiro?',['Lambari','Tucunaré','Sardinha','Baiacu'],1],
-['A furadeira fura parede de concreto com broca de...?',['Madeira','Vídea','Ferro','Plástico'],1],
-['Quantos tempos tem um motor comum de carro?',['2 tempos','4 tempos','6 tempos','1 tempo'],1],
-['No futebol, impedimento é marcado quando...?',['O jogador xinga','Recebe a bola na frente do penúltimo defensor','Corre muito rápido','Faz gol de cabeça'],1],
-['Qual é o corte mais nobre do boi pro churrasco?',['Acém','Picanha','Músculo','Fígado'],1],
-['A cerveja gelada de verdade fica em torno de...?',['10°C','0°C a -2°C','Temperatura ambiente','Congelada dura'],1],
-['Qual chave solta a roda do carro?',['Chave de fenda','Chave de roda','Chave Allen','Grifo'],1],
-['Um macho raiz conserta a torneira pingando com...?',['Fita isolante e oração','Troca o reparo/vedação','Desliga a água da casa','Ignora pra sempre'],1],
-['Qual é a distância de um pênalti pro gol?',['9 metros','11 metros','13 metros','7 metros'],1],
-['O carvão tá pronto pra carne quando está...?',['Preto e apagado','Coberto de cinza branca','Pegando fogo alto','Molhado'],1],
-['Qual instrumento mede a pressão do pneu?',['Termômetro','Calibrador/manômetro','Voltímetro','Régua'],1],
-['No baralho, quantas cartas tem o truco paulista (sem 8, 9, 10)?',['52','40','32','24'],1]
+['Qual a chance de você ser gay?',[['0%, macho raiz',3],['Uns 10%, só curiosidade',2],['50%, depende do dia',1],['Pergunta pro meu primo',0]]],
+['Já fez troca-troca com seu primo?',[['Nunca, tá maluco?',3],['Só na infância, brincadeira',1],['Uma vez, tava bêbado',0],['Prefiro não responder',0]]],
+['Você deve 10 mil reais pra algum amigo?',[['Não devo nada pra ninguém',3],['Devo, mas vou pagar',2],['Devo e ele que lute',0],['Devo pra vários',0]]],
+['Você pretende pagar?',[[ 'Não devo, então não',3],['Pretendo, um dia',2],['Só se ele cobrar na justiça',0],['Pagar o quê?',0]]],
+['No churrasco, você é o cara que...?',[['Comanda a churrasqueira',3],['Corta a carne',2],['Só come e bebe',1],['Leva a salada',0]]],
+['Pneu furou na estrada. Você...?',[['Troca em 10 minutos',3],['Troca xingando',2],['Chama o guincho',1],['Chora no acostamento',0]]],
+['Sua bebida no rolê é...?',[['Cerveja gelada',3],['Whisky',2],['Caipirinha',1],['Suquinho de caixinha',0]]],
+['Quando a torneira pinga em casa, você...?',[['Conserta na hora',3],['Conserta no fim de semana',2],['Chama o encanador',1],['Coloca um balde e ignora',0]]],
+['No futebol com os amigos, você joga de...?',[['Zagueiro raçudo',3],['Atacante artilheiro',2],['Goleiro',1],['Só assiste comendo pipoca',0]]],
+['Você sabe trocar o óleo do carro?',[['Sei e troco sozinho',3],['Sei, mas levo no mecânico',2],['Nem sei onde fica',1],['Carro tem óleo?',0]]],
+['Banho gelado no inverno?',[['Tomo rindo',3],['Tomo reclamando',2],['Só se faltar luz',1],['Jamais, sou princeso',0]]],
+['Você já chorou vendo filme?',[['Nunca',3],['Caiu um cisco no olho',2],['Chorei escondido',1],['Choro até em comercial',0]]]
 ];
 let perguntas=[],i=0,pontos=0,respondida=false;
 const $=id=>document.getElementById(id);
@@ -67,9 +57,7 @@ function inicio(){$('raiz').innerHTML=`<div class="logo">Quiz de <b>Macho</b> �
  <p class="sub">10 perguntas. Sem chorar. No final, teu nível de macho.</p>
  <div class="card"><div class="emoji">🥩⚽🔧</div>
  <button class="btn" onclick="comecar()">Começar o quiz</button></div>`}
-function comecar(){perguntas=embaralhar(BANCO).slice(0,10).map(q=>{
- const ops=q[1].map((t,idx)=>({t,certa:idx===q[2]}));
- return {p:q[0],ops:embaralhar(ops)}});i=0;pontos=0;mostrar()}
+function comecar(){perguntas=embaralhar(BANCO).slice(0,10).map(q=>({p:q[0],ops:q[1].map(o=>({t:o[0],pts:o[1]}))}));i=0;pontos=0;mostrar()}
 function mostrar(){respondida=false;const q=perguntas[i];
  $('raiz').innerHTML=`<div class="logo" style="font-size:27px">Qual seu nível<br>de ser <b>macho</b>? 💪</div>
  <div class="info"><span>Pergunta ${i+1} de 10</span><span>⭐ ${pontos}</span></div>
@@ -78,19 +66,19 @@ function mostrar(){respondida=false;const q=perguntas[i];
  ${q.ops.map((o,idx)=>`<button class="op" id="op${idx}" onclick="responder(${idx})">${o.t}</button>`).join('')}
  </div>`}
 function responder(idx){if(respondida)return;respondida=true;const q=perguntas[i];
- const certa=q.ops[idx].certa;if(certa)pontos++;som(certa);
+ const pts=q.ops[idx].pts;pontos+=pts;som(pts>=2);
  q.ops.forEach((o,j)=>{const b=$('op'+j);b.disabled=true;
-  if(o.certa)b.classList.add('certa');else if(j===idx)b.classList.add('errada')});
+  if(j===idx)b.classList.add(pts>=2?'certa':'errada')});
  setTimeout(()=>{i++;i<10?mostrar():fim()},1100)}
 function fim(){let emoji,nivel,frase;
- if(pontos<=3){emoji='🧸';nivel='Macho Nutella';frase='Calma, irmão. Todo macho raiz já foi nutella um dia.'}
- else if(pontos<=6){emoji='🔨';nivel='Macho em Construção';frase='Tá no caminho. Mais uns churrascos e tu chega lá.'}
- else if(pontos<=8){emoji='💪';nivel='Macho Raiz';frase='Respeito! Tu sabe das coisas.'}
+ if(pontos<=8){emoji='🧸';nivel='Macho Nutella';frase='Calma, irmão. Todo macho raiz já foi nutella um dia.'}
+ else if(pontos<=16){emoji='🔨';nivel='Macho em Construção';frase='Tá no caminho. Mais uns churrascos e tu chega lá.'}
+ else if(pontos<=24){emoji='💪';nivel='Macho Raiz';frase='Respeito! Tu sabe das coisas.'}
  else{emoji='👑';nivel='Lenda do Churrasco';frase='Nivel máximo. Os outros machos pedem tua bênção.'}
  $('raiz').innerHTML=`<div class="logo">Quiz de <b>Macho</b> 💪</div>
  <div class="card"><div class="emoji">${emoji}</div>
  <div class="nivel">${nivel}</div>
- <p class="pontos">Tu acertou <b>${pontos} de 10</b><br>${frase}</p>
+ <p class="pontos">Tu fez <b>${pontos} de 30 pontos</b><br>${frase}</p>
  <button class="btn" onclick="comecar()">Jogar de novo</button></div>`}
 comecar();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
