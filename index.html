@@ -60,7 +60,7 @@ function inicio(){$('raiz').innerHTML=`<div class="logo">Quiz de <b>Macho</b> �
 function comecar(){perguntas=embaralhar(BANCO).slice(0,10).map(q=>({p:q[0],ops:q[1].map(o=>({t:o[0],pts:o[1]}))}));i=0;pontos=0;mostrar()}
 function mostrar(){respondida=false;const q=perguntas[i];
  $('raiz').innerHTML=`<div class="logo" style="font-size:27px">Qual seu nível<br>de ser <b>macho</b>? 💪</div>
- <div class="info"><span>Pergunta ${i+1} de 10</span><span>⭐ ${pontos}</span></div>
+ <div class="info"><span>🎤 Jeferson · Pergunta ${i+1} de 10</span><span>⭐ ${pontos}</span></div>
  <div class="barra"><i style="width:${i*10}%"></i></div>
  <div class="card"><div class="pergunta">${q.p}</div>
  ${q.ops.map((o,idx)=>`<button class="op" id="op${idx}" onclick="responder(${idx})">${o.t}</button>`).join('')}
@@ -69,7 +69,12 @@ function responder(idx){if(respondida)return;respondida=true;const q=perguntas[i
  const pts=q.ops[idx].pts;pontos+=pts;som(pts>=2);
  q.ops.forEach((o,j)=>{const b=$('op'+j);b.disabled=true;
   if(j===idx)b.classList.add(pts>=2?'certa':'errada')});
- setTimeout(()=>{i++;i<10?mostrar():fim()},1100)}
+ setTimeout(()=>{i++;if(i===4)brinde();else i<10?mostrar():fim()},1100)}
+function brinde(){$('raiz').innerHTML=`<div class="logo" style="font-size:27px">🎤 Jeferson</div>
+ <div class="card"><div class="emoji">🍺</div>
+ <div class="nivel">Primeiro brinde!</div>
+ <p class="pontos">Ótimo! Vamos continuar.<br>Mas primeiro, o seu <b>primeiro brinde pela sua sinceridade</b> 🍻</p>
+ <button class="btn" onclick="mostrar()">Continuar o quiz</button></div>`}
 function fim(){let emoji,nivel,frase;
  if(pontos<=8){emoji='🧸';nivel='Macho Nutella';frase='Calma, irmão. Todo macho raiz já foi nutella um dia.'}
  else if(pontos<=16){emoji='🔨';nivel='Macho em Construção';frase='Tá no caminho. Mais uns churrascos e tu chega lá.'}
